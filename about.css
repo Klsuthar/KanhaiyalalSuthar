@@ -1,224 +1,84 @@
-/* ============================================
-   ABOUT.CSS — About Section
-   Modern, Clean, Simple, Smooth
-   ============================================ */
-
-#about {
-  background-color: var(--bg-alt);
-  background-image: 
-    radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.04) 0%, transparent 40%);
+.about { background: #eef1e7; }
+.signature {
+  font: 600 1.25rem/1.6 "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+  color: var(--green);
+  margin-top: 1.6rem;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 2rem;
 }
-
-.about-content {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 60px;
-  align-items: start;
-}
-
-.about-left {
-  position: sticky;
-  top: 100px;
-}
-
-.about-left img {
-  width: 100%;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--card-shadow);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.about-details {
-  margin-top: 24px;
-  padding: 24px;
-  background: var(--card-bg);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--card-shadow);
-}
-
-.about-details h3 {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  margin-bottom: 16px;
-  color: var(--text-color);
-}
-
-.about-details p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: var(--text-light);
-  margin-bottom: 10px;
-}
-
-.about-details p:last-child {
-  margin-bottom: 0;
-}
-
-.about-details p i {
-  color: var(--primary-color);
-  width: 18px;
-  text-align: center;
-  font-size: 0.85rem;
-}
-
-.about-details a {
-  color: var(--text-light);
-  transition: color 0.3s;
-}
-
-.about-details a:hover {
-  color: var(--primary-color);
-}
-
-.about-right h3 {
-  font-family: var(--font-heading);
-  font-size: 1.4rem;
-  color: var(--text-color);
-  margin-bottom: 16px;
-}
-
-.about-right > p {
-  color: var(--text-light);
-  line-height: 1.8;
-  margin-bottom: 32px;
-}
-
-.interests-section {
-  margin-bottom: 36px;
-}
-
-.interests-title {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  color: var(--text-color);
-  margin-bottom: 16px;
-}
-
-.interests-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.interest-tag {
-  padding: 8px 18px;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-light);
-  border: 1px solid var(--border-color);
-  background: var(--card-bg);
-  transition: all 0.3s ease;
-  cursor: default;
-}
-
-.interest-tag:hover {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-  background: rgba(99, 102, 241, 0.04);
-  transform: translateY(-2px);
-}
-
-.skills-section-container {
-  margin-top: 36px;
-}
-
-.skills-title {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  color: var(--text-color);
-  margin-bottom: 20px;
-}
-
-.animated-skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.skill-item {
-  padding: 20px;
-  background: var(--card-bg);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
-}
-
-.skill-item:hover {
-  box-shadow: var(--card-shadow-hover);
-  border-color: rgba(99, 102, 241, 0.2);
-  transform: translateY(-3px);
-}
-
-.skill-info {
+.about-copy { display: grid; gap: 1.2rem; }
+.about-copy p:first-child { font-size: clamp(1.26rem, 1.64vw, 1.5rem); line-height: 1.43; font-weight: 510; color: var(--ink); letter-spacing: -.025em; }
+#resume .btn { margin-top: 2.2rem; }
+.history { border-top: 1px solid #b2c1b6; }
+.history details { border-bottom: 1px solid #b2c1b6; }
+.history summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  font-size: 1.35rem;
+  font-weight: 640;
+  letter-spacing: -.03em;
+  list-style-type: none;
+  padding: 1.15rem 0;
 }
-
-.skill-name {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-color);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.history summary::-webkit-details-marker { display: none; }
+.history summary::after {
+  content: "+";
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-content: center;
+  font-weight: 450;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--green);
+  border-radius: 50%;
+  border: 1px solid #a5b4a9;
 }
-
-.skill-percentage {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--primary-color);
+.history details[open] summary::after { content: "−"; background: var(--green); color: white; border-color: transparent; }
+.history summary:hover { color: var(--green); }
+.history ul { list-style: none; padding: .35rem 0 2rem; }
+.history li {
+  --row-gap: 0rem;
+  position: relative;
+  display: flex;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-left: 5px;
+  padding: var(--row-gap) 0 0 1.6rem;
 }
-
-.progress-bar-container {
-  height: 6px;
-  background: var(--bg-alt);
-  border-radius: 3px;
-  overflow: hidden;
+.history li + li { --row-gap: 1.6rem; }
+.history li::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--green);
+  border-radius: 50%;
+  top: calc(var(--row-gap) + .4rem);
+  left: -5px;
+  z-index: 1;
 }
-
-.progress-bar {
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-  border-radius: 3px;
-  width: 0%; /* Dynamic fill handled by JS */
-  transition: width 1.2s cubic-bezier(0.1, 0.8, 0.2, 1);
+.history li::after {
+  position: absolute;
+  content: "";
+  background: #b2c1b6;
+  width: 1px;
+  left: 0;
+  inset-block: 0;
 }
-
-/* --- Media Queries --- */
-
-@media (max-width: 991px) {
-  .about-content {
-    display: block;
-  }
-  .about-left {
-    position: static;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto 40px auto;
-  }
-  .about-right {
-    width: 100%;
-  }
+.history li:first-child::after { top: .7rem; }
+.history li:last-child::after { height: calc(var(--row-gap) + .7rem); }
+.history h3 { font-size: 1.08rem; letter-spacing: -.02em; font-weight: 660; }
+.history span { font-size: .91rem; color: var(--green); font-weight: 540; }
+.history p { width: 100%; font-size: .96rem; }
+@media (max-width: 860px) {
+  .signature { margin-top: 1rem; }
+  #resume .btn { margin-top: 1.4rem; }
 }
-
-@media (max-width: 768px) {
-  .animated-skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-details {
-    padding: 16px;
-    margin-top: 16px;
-  }
-
-  .skill-item {
-    padding: 16px;
-  }
+@media (max-width: 600px) {
+  .history li { display: grid; gap: 3px; }
+  .history summary { font-size: 1.2rem; }
 }

@@ -1,10 +1,13 @@
 # Kanhaiya Lal Suthar
 
-Maths Teacher, Web Developer, and Tech Enthusiast from Dhadheru, Churu, Rajasthan, India. Specializes in secondary and primary level mathematics instruction and modern front-end web development.
+Kanhaiya Lal Suthar (Kanhaiyalal Suthar, कन्हैयालाल सुथार) is the founder of VidyaFrame, a mathematics teacher and a web developer from Dhadheru, Churu, Rajasthan, India.
 
 ## Summary
 
-Kanhaiya Lal Suthar holds a B.Sc.-B.Ed. integrated degree with first distinction. He has over 6 years of computer experience, combining mathematical teaching methodologies with modern technology. He builds responsive web applications and SaaS platforms, utilizing AI prompt engineering, React, Next.js, and vanilla HTML/CSS/JS.
+Kanhaiya Lal Suthar holds an integrated B.Sc.–B.Ed. degree from Sadguru Institute of Education in Jaipur. His classroom work informs how he builds educational web applications, including VidyaFrame's school branding and printable learning tools.
+
+- [Portfolio](https://klsuthar.github.io/KanhaiyalalSuthar/)
+- [Why I built VidyaFrame](https://klsuthar.github.io/KanhaiyalalSuthar/vidyaframe/)
 
 ## Contact Information
 
@@ -28,6 +31,10 @@ Kanhaiya Lal Suthar holds a B.Sc.-B.Ed. integrated degree with first distinction
 - **Core Strengths**: Responsive web layouts, user interface (UI) transitions, clean code architecture.
 
 ## Experience
+
+### Founder and developer of VidyaFrame
+
+Kanhaiya created [VidyaFrame](https://www.vidyaframe.com/) to simplify lesson preparation. Its library covers Nursery to Class 10 with over 13,000 charts and worksheets in English and Hindi. Teachers can reuse a school profile to personalise printouts and assemble workbooks.
 
 ### Primary Maths Teacher
 - **Institution**: Shri Jagdamba Shikshan Sansthan, Dhadheru, Churu, Rajasthan
@@ -69,8 +76,8 @@ Kanhaiya Lal Suthar holds a B.Sc.-B.Ed. integrated degree with first distinction
 ## Projects
 
 ### VidyaFrame
-- **Role**: Creator & Developer
-- **Type**: Commercial SaaS Platform
+- **Role**: Founder & Developer
+- **Type**: Educational web application
 - **URL**: [https://www.vidyaframe.com/](https://www.vidyaframe.com/)
 - **Description**: An educational design tool helping schools and teachers generate custom-branded worksheets, certificates, posters, and charts with a single click. Built with Next.js, React, Tailwind CSS, and a PDF rendering engine.
 

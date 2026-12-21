@@ -1,144 +1,50 @@
-/* ============================================
-   CONTACT.JS — Contact Form Submission & Validation
-   Modern, Clean, Simple, Smooth
-   ============================================ */
+const form = document.getElementById('contact-form');
+const statusText = form.querySelector('.status');
+const submit = form.querySelector('button');
+const label = submit.querySelector('span');
 
-document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('contact-form');
-  const modal = document.getElementById('thanks-modal');
-  const closeBtn = document.getElementById('modal-close-btn');
+function validate(field) {
+  let message = '';
+  const value = field.value.trim();
+  if (field.required && !value) message = 'Please fill in this field.';
+  if (field.type === 'tel' && value && !/^\+?\d{10,15}$/.test(value.replace(/[\s()\-]/g, ''))) {
+    message = 'Enter a phone number with 10 to 15 digits, or leave it blank.';
+  }
+  field.setCustomValidity(message);
+}
 
-  if (!form) return;
+form.addEventListener('input', event => {
+  validate(event.target);
+  statusText.textContent = '';
+});
 
-  // --- Utility: Clear All Errors ---
-  const clearErrors = () => {
-    const errorGroups = form.querySelectorAll('.form-group.error');
-    errorGroups.forEach(group => {
-      group.classList.remove('error');
-      const errorMsg = group.querySelector('.error-message');
-      if (errorMsg) errorMsg.remove();
-    });
-  };
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  for (const field of form.querySelectorAll('input, textarea')) validate(field);
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  submit.disabled = true;
+  label.textContent = 'Sending…';
+  statusText.textContent = '';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
 
-  // --- Utility: Show Error ---
-  const showError = (inputEl, message) => {
-    const group = inputEl.closest('.form-group');
-    if (!group) return;
-    
-    group.classList.add('error');
-    
-    // Check if error message already exists
-    let errorMsg = group.querySelector('.error-message');
-    if (!errorMsg) {
-      errorMsg = document.createElement('span');
-      errorMsg.className = 'error-message';
-      group.appendChild(errorMsg);
-    }
-    errorMsg.textContent = message;
-  };
-
-  // --- Form Validation Logic ---
-  const validateForm = () => {
-    clearErrors();
-    let isValid = true;
-
-    const name = form.querySelector('#name');
-    const email = form.querySelector('#email');
-    const phone = form.querySelector('#phone');
-    const message = form.querySelector('#message');
-
-    // Name Validation
-    if (!name.value.trim()) {
-      showError(name, 'Name is required');
-      isValid = false;
-    }
-
-    // Email Validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email.value.trim()) {
-      showError(email, 'Email is required');
-      isValid = false;
-    } else if (!emailRegex.test(email.value.trim())) {
-      showError(email, 'Please enter a valid email address');
-      isValid = false;
-    }
-
-    // Phone Validation
-    const phoneRegex = /^[+]?[0-9\s-]{10,15}$/;
-    if (!phone.value.trim()) {
-      showError(phone, 'Phone number is required');
-      isValid = false;
-    } else if (!phoneRegex.test(phone.value.trim().replace(/[-\s]/g, ''))) {
-      showError(phone, 'Please enter a valid phone number (min 10 digits)');
-      isValid = false;
-    }
-
-    // Message Validation
-    if (!message.value.trim()) {
-      showError(message, 'Message is required');
-      isValid = false;
-    }
-
-    return isValid;
-  };
-
-  // --- AJAX Form Submission ---
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
-    const formData = new FormData(form);
-    const action = form.getAttribute('action');
-
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
-
-    fetch(action, {
+  try {
+    const response = await fetch(form.action, {
       method: 'POST',
-      body: formData,
-      headers: {
-        'Accept': 'application/json'
-      }
-    })
-    .then(response => {
-      if (response.ok) {
-        // Reset form and show thank-you modal
-        form.reset();
-        clearErrors();
-        if (modal) {
-          modal.classList.add('active');
-        }
-      } else {
-        throw new Error('Server responded with an error');
-      }
-    })
-    .catch(error => {
-      console.error('Error submitting form:', error);
-      alert('Oops! There was a problem sending your message. Please try again.');
-    })
-    .finally(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnText;
+      body: data,
+      headers: { Accept: 'application/json' },
+      signal: controller.signal
     });
-  });
-
-  // --- Modal Event Listeners ---
-  if (modal && closeBtn) {
-    // Close on close button click
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('active');
-    });
-
-    // Close on overlay click (outside modal content)
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('active');
-      }
-    });
+    if (!response.ok) throw new Error('Form submission failed');
+    form.reset();
+    statusText.textContent = 'Thank you! Your message has been sent.';
+  } catch {
+    statusText.textContent = 'I couldn’t confirm delivery. Please try again or email klsuthar0987@gmail.com.';
+  } finally {
+    clearTimeout(timeout);
+    submit.disabled = false;
+    label.textContent = 'Send message';
   }
 });

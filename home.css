@@ -1,380 +1,140 @@
-/* ============================================
-   HOME.CSS — Hero Section
-   Modern, Clean, Simple, Smooth
-   ============================================ */
-
-#home {
-  min-height: 100vh;
+.hero {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  padding-block: clamp(42px, 4vw, 64px) clamp(42px, 4.4vw, 72px);
+}
+.greeting {
+  width: fit-content;
   display: flex;
   align-items: center;
-  background: var(--bg-color);
-  position: relative;
-  overflow: hidden;
-  padding-top: 70px;
+  gap: .32em;
+  font: 600 clamp(1.6rem, 2.35vw, 2.15rem)/1.15 var(--hand);
+  color: var(--green);
+  transform: rotate(-4deg);
+  margin: 0 0 .49em -.3em;
 }
-
-/* Subtle dot-grid background */
-#home::before {
-  content: '';
+.greeting svg { color: #efa916; width: .87em; height: .87em; stroke-width: 3.6; }
+.intro h1 { font-size: clamp(3.25rem, 7.05vw, 6.2rem); line-height: .99; margin-left: -.035em; }
+.intro em { display: block; position: relative; width: fit-content; }
+.intro em svg {
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, var(--border-color) 1px, transparent 1px);
-  background-size: 30px 30px;
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 1;
+  bottom: -.107em;
+  left: .04em;
+  width: 96%;
+  height: .2em;
+  stroke: none;
+  fill: var(--gold);
 }
-
-/* --- Premium Background Glow Overlays --- */
-.home-glow-1,
-.home-glow-2 {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(80px);
-  opacity: 0.65;
+.role {
+  font-weight: 520;
+  font-size: clamp(1.25rem, 1.85vw, 1.68rem);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+  margin-top: 1.24em;
+  color: var(--ink);
 }
-
-.home-glow-1 {
-  top: -15%;
-  right: -10%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
-}
-
-.home-glow-2 {
-  bottom: -15%;
-  left: -10%;
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, transparent 70%);
-}
-
-.home-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 60px;
-  position: relative;
-  z-index: 2;
-  width: 100%;
-}
-
-.home-text-content {
-  flex: 1;
-  max-width: 560px;
-}
-
-/* Styled Pill Badge for Greeting */
-.hello-text {
+.role a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  color: var(--primary-color);
-  font-weight: 600;
-  margin-bottom: 20px;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.15);
-  padding: 6px 16px;
-  border-radius: 30px;
+  vertical-align: middle;
+  gap: .29em;
+  padding: .14em .44em .14em .2em;
+  border-radius: .36em;
+  background: #093643;
+  text-decoration: none;
+  font-weight: 750;
 }
-
-.hello-text i {
-  font-size: 0.85rem;
+.role a:hover { background: #062b35; }
+.role img { width: 1.16em; height: 1.16em; border-radius: .22em; background: white; }
+.bio {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  margin-top: .65em;
+  max-width: 25em;
+  line-height: 1.55;
+  text-wrap: pretty;
+  letter-spacing: -.01em;
 }
+.intro .actions { margin-top: 1.68rem; }
+.connections, .social, .location { display: flex; align-items: center; }
+.connections { gap: 1.18rem; margin-top: 1.27rem; }
+.social { margin-left: -8px; gap: 4px; }
+.social a { display: grid; place-items: center; width: 38px; height: 44px; font-size: 1.13rem; }
+.social a:hover { color: var(--green); transform: translateY(-3px); }
+.location { font-size: .94rem; color: var(--copy); gap: .42rem; font-weight: 500; }
+.location::before { content: ""; width: 1px; height: 20px; background: #bbc2b7; margin-right: .9rem; }
 
-.hero-main-title {
-  font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  line-height: 1.15;
-  margin-bottom: 20px;
-  color: var(--text-color);
-}
-
-.name-part-dark {
-  display: block;
-  font-weight: 700;
-  color: var(--text-color);
-}
-
-.hero-main-title .name-part-dark:last-child {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.profession-text {
-  font-size: 1.15rem;
-  color: var(--text-light);
-  margin-bottom: 32px;
-}
-
-#typing-text {
-  color: var(--primary-color);
-  font-weight: 600;
-  border-right: 2px solid var(--primary-color);
-}
-
-/* Button Upgrades & Arrow Wiggle */
-.home-buttons {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.home-buttons .btn-secondary i {
-  transition: transform 0.3s ease;
-}
-
-.home-buttons .btn-secondary:hover i {
-  transform: translateX(4px);
-}
-
-.home-image-container {
-  flex: 0 0 auto;
-  position: relative;
-}
-
-.home-image {
-  width: 340px;
-  height: auto;
-  position: relative;
-  z-index: 2;
-  filter: drop-shadow(0 15px 35px rgba(99, 102, 241, 0.2));
-  transition: transform 0.4s ease;
-}
-
-.home-image:hover {
-  transform: scale(1.02);
-}
-
-.home-image img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-/* Subtle glow behind image */
-.home-image-container::before {
-  content: '';
+/* The portrait breaks above the disc, but follows its lower curve. */
+.portrait { position: relative; width: 100%; aspect-ratio: 560/530; isolation: isolate; }
+.sun {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 105%;
-  height: 105%;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08));
-  z-index: 1;
-  filter: blur(10px);
-}
-
-/* --- Floating Glassmorphic Badges --- */
-.floating-badge {
-  position: absolute;
-  padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 50px;
-  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.08);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-color);
-  z-index: 10;
-  pointer-events: none;
-}
-
-.floating-badge i {
-  font-size: 0.9rem;
-  color: var(--primary-color);
-}
-
-.badge-math {
-  top: 15%;
-  left: -20px;
-  animation: float-badge-math 5s ease-in-out infinite;
-}
-
-.badge-code {
-  bottom: 20%;
-  right: -20px;
-  animation: float-badge-code 6s ease-in-out infinite;
-}
-
-@keyframes float-badge-math {
-  0%, 100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(2deg);
-  }
-}
-
-@keyframes float-badge-code {
-  0%, 100% {
-    transform: translateY(0) rotate(1deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(-2deg);
-  }
-}
-
-/* --- Interactive UI Background Shapes --- */
-.home-shape {
-  position: absolute;
+  inset: 13% 12.3% 7.36%;
   border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: #ffcc50 url("images/grain.svg");
+  transform: rotate(-9deg);
 }
-
-/* Outlined indigo ring */
-.ui-circle-1 {
-  width: 80px;
-  height: 80px;
-  border: 1.5px solid rgba(99, 102, 241, 0.12);
-  top: 15%;
-  left: 10%;
+.portrait-mask {
+  position: absolute;
+  inset: 0 12.3% 7.36%;
+  border-radius: 0 0 50% 50% / 0 0 43% 43%;
+  overflow: hidden;
 }
-
-/* Blurred purple blob */
-.ui-circle-2 {
-  width: 120px;
-  height: 120px;
-  background: rgba(139, 92, 246, 0.04);
-  filter: blur(8px);
-  bottom: 25%;
-  left: 22%;
+.portrait-mask img {
+  position: absolute;
+  left: -30%;
+  top: -9.5%;
+  width: 160%;
+  max-width: none;
 }
-
-/* Small cyan dot */
-.ui-circle-3 {
-  width: 30px;
-  height: 30px;
-  background: rgba(6, 182, 212, 0.08);
-  top: 28%;
-  left: 45%;
+.doodles { width: 100%; height: 100%; position: absolute; inset: 0; color: var(--green); stroke-width: 2.5; }
+.doodles text { fill: currentColor; stroke: none; font: 550 28px var(--hand); }
+.rays { stroke-width: 4; stroke: #efae24; }
+.seal {
+  position: absolute;
+  left: 11%;
+  bottom: 7%;
+  width: 24%;
+  height: auto;
+  transform: rotate(-12deg);
+  color: var(--paper);
+  filter: drop-shadow(1px 4px 5px #14332820);
 }
+.seal circle { fill: var(--green); stroke-width: 4; }
+.seal text { font: 680 10.9px "DM Sans", sans-serif; letter-spacing: 1px; fill: currentColor; stroke: none; white-space: pre; }
+.seal g { stroke: #ffcf5d; stroke-width: 3; }
 
-/* Outlined violet ring */
-.ui-circle-4 {
-  width: 100px;
-  height: 100px;
-  border: 1.5px solid rgba(139, 92, 246, 0.1);
-  top: 12%;
-  right: 22%;
+@media (max-width: 1100px) {
+  .intro .btn { font-size: .9rem; padding: 1em 1.32em; }
+  .intro .actions { gap: .72rem; }
+  .intro h1 { font-size: 7.35vw; }
+  .bio { max-width: 23em; }
 }
-
-/* Outlined indigo ring small */
-.ui-circle-5 {
-  width: 50px;
-  height: 50px;
-  border: 1.5px solid rgba(99, 102, 241, 0.1);
-  bottom: 18%;
-  right: 15%;
+@media (min-width: 761px) and (max-width: 900px) {
+  .intro .btn { font-size: .85rem; padding: .97em 1.02em; }
+  .intro .actions { gap: 8px; }
+  .intro { position: relative; z-index: 1; }
+  .portrait { width: 104%; margin-left: -4%; }
 }
-
-/* Blurred cyan blob */
-.ui-circle-6 {
-  width: 140px;
-  height: 140px;
-  background: rgba(6, 182, 212, 0.03);
-  filter: blur(12px);
-  bottom: 35%;
-  right: 40%;
+@media (max-width: 760px) {
+  .hero { display: flex; flex-direction: column; padding-block: 36px 26px; text-align: center; }
+  .intro, .greeting, .intro em, .bio { margin-inline: auto; }
+  .intro h1 { font-size: clamp(2.85rem, 13.45vw, 5.1rem); margin-left: 0; }
+  .greeting { margin-bottom: .4em; }
+  .role { margin-top: 1.12em; }
+  .bio { max-width: 24em; margin-top: .5em; }
+  .intro .actions, .connections { justify-content: center; }
+  .intro .actions { margin-top: 1.22rem; }
+  .connections { margin-top: .8rem; gap: 13px; }
+  .social { gap: 0; }
+  .location { font-size: .85rem; }
+  .location::before { margin-right: .44rem; }
+  .portrait { width: min(96%, 425px); margin-top: .6rem; }
 }
-
-/* --- Media Queries --- */
-
-@media (max-width: 991px) {
-  .home-image {
-    width: 300px;
-  }
-  .home-image-container::before {
-    width: 105%;
-    height: 105%;
-  }
-  .badge-math {
-    left: -10px;
-  }
-  .badge-code {
-    right: -10px;
-  }
+@media (max-width: 470px) {
+  .intro .btn { font-size: clamp(.72rem, 3.5vw, .95rem); padding: 1.02em 1.12em; gap: .55em; }
+  .intro .actions { gap: 9px; }
 }
-
-@media (max-width: 768px) {
-  #home {
-    padding-top: 60px;
-  }
-  .home-glow-1 {
-    width: 300px;
-    height: 300px;
-  }
-  .home-glow-2 {
-    width: 280px;
-    height: 280px;
-  }
-  .home-content {
-    flex-direction: column-reverse;
-    text-align: center;
-    gap: 40px;
-    padding-top: 20px;
-  }
-  .home-text-content {
-    max-width: 100%;
-  }
-  .home-buttons {
-    justify-content: center;
-  }
-  .home-image {
-    width: 260px;
-  }
-  .home-image-container::before {
-    width: 105%;
-    height: 105%;
-  }
-  .name-part-dark {
-    display: inline;
-  }
-  .hero-main-title .name-part-dark:last-child {
-    display: inline;
-    margin-left: 8px;
-  }
-  .badge-math {
-    top: 5%;
-    left: 0;
-  }
-  .badge-code {
-    bottom: 5%;
-    right: 0;
-  }
-  .home-shape {
-    transform: scale(0.65) !important;
-    opacity: 0.45;
-  }
-}
-
-@media (max-width: 480px) {
-  .home-image {
-    width: 220px;
-  }
-  .home-image-container::before {
-    width: 105%;
-    height: 105%;
-  }
-  .floating-badge {
-    padding: 8px 12px;
-    font-size: 0.75rem;
-  }
+@media (max-width: 359px) {
+  .intro .btn { padding-inline: .8em; }
+  .bio { font-size: .92rem; }
 }
