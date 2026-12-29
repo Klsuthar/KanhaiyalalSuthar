@@ -151,15 +151,8 @@
   from { scale: 0; }
   60% { scale: 1.12; }
 }
-@keyframes draw-trail {
-  from { stroke-dashoffset: 105; }
-}
-@keyframes fly {
-  from, to { offset-path: url(#flight); }
-  from { opacity: 0; transform: scale(.28); offset-distance: 0%; }
-  12% { opacity: 1; }
-  50% { transform: scale(.44); }
-  to { transform: scale(1); offset-distance: 100%; }
+@keyframes takeoff {
+  from { opacity: 0; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -172,20 +165,10 @@
   .connections { --delay: calc(5 * var(--step)); }
 
   .seal { animation: stamp var(--enter) var(--ease-out) calc(4 * var(--step)) backwards; }
+  .plane, #flight { animation: takeoff .18s ease-out .15s backwards; }
   .rays, .greeting svg {
     transform-box: fill-box;
     transform-origin: center;
     animation: sparkle var(--enter) var(--ease-out) var(--step) backwards;
-  }
-  @supports (offset-path: url(#flight)) {
-    .portrait { --flight-time: calc(2.6 * var(--enter)); }
-    .plane {
-      transform-box: fill-box;
-      transform-origin: center;
-      /* Match the plane's drawn angle to the tangent of the trail. */
-      offset-rotate: auto 40deg;
-      animation: fly var(--flight-time) ease-in-out;
-    }
-    #trail use { animation: draw-trail var(--flight-time) ease-in-out; }
   }
 }

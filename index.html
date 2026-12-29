@@ -164,14 +164,9 @@
             <text x="0" y="0">a² + b² = c²</text>
             <path d="M16 12q39-4 99 0m-76 5q33-4 54-1" stroke-width="1.6"/>
           </g>
-          <defs>
-            <!-- The plane and its dotted trail follow the same curve. -->
-            <path id="flight" pathLength="100" d="M417 188c29-2 56-15 57-39 1-38-44-24-30-4 12 18 59-9 62-41C507 93 491 79 509.5 63.5"/>
-            <mask id="trail">
-              <use href="#flight" stroke="white" stroke-width="6" stroke-dasharray="100 120" stroke-dashoffset="16"/>
-            </mask>
-          </defs>
-          <use href="#flight" stroke-width="2" stroke-dasharray="1.85 2.6" mask="url(#trail)"/>
+          <!-- End at the tail, tangent to the fold from (495,90) to (550,31). -->
+          <path id="flight" pathLength="100" stroke-width="2" stroke-dasharray="1.85 2.6"
+                d="M417 188C448 186 469 163 469 142C469 117 431 117 431 142C431 170 476 160 484 132C489 114 484 101.8 492.25 92.95L495 90"/>
           <g class="plane">
             <path d="M469 65Q511 53 550 31l-26 65-19-19-10 13-2-17Z" fill="var(--paper)"/>
             <path d="m493 73 55-40-43 44m-10 12 7-15 46-41" fill="var(--gold)"/>
