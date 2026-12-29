@@ -164,12 +164,19 @@
             <text x="0" y="0">a² + b² = c²</text>
             <path d="M16 12q39-4 99 0m-76 5q33-4 54-1" stroke-width="1.6"/>
           </g>
+          <defs>
+            <!-- The plane and its dotted trail follow the same curve. -->
+            <path id="flight" pathLength="100" d="M417 188c29-2 56-15 57-39 1-38-44-24-30-4 12 18 59-9 62-41C507 93 491 79 509.5 63.5"/>
+            <mask id="trail">
+              <use href="#flight" stroke="white" stroke-width="6" stroke-dasharray="100 120" stroke-dashoffset="16"/>
+            </mask>
+          </defs>
+          <use href="#flight" stroke-width="2" stroke-dasharray="1.85 2.6" mask="url(#trail)"/>
           <g class="plane">
             <path d="M469 65Q511 53 550 31l-26 65-19-19-10 13-2-17Z" fill="var(--paper)"/>
             <path d="m493 73 55-40-43 44m-10 12 7-15 46-41" fill="var(--gold)"/>
             <path d="M469 65q10 4 24 8m12 4 18 18"/>
           </g>
-          <path d="M506 104c-3 32-50 59-62 41-14-20 31-34 30 4-1 24-28 37-57 39" stroke-width="2" stroke-dasharray="5 7"/>
           <path class="rays" d="M365 53 378 26m1 38 29-21m-20 37 24-6"/>
           <path d="M54 202q2 18 17 21-15 2-16 21-2-18-17-20 14-4 16-22ZM29 244v16m-7-9 14 1"/>
           <g transform="translate(480 321) rotate(12)" stroke-width="4">

@@ -40,7 +40,6 @@
   transform: rotate(-3deg);
   box-shadow: 0 8px 30px #00171247;
 }
-.preview:hover { transform: rotate(-1deg) translateY(-6px); }
 .browser-bar {
   display: flex;
   align-items: center;
@@ -75,9 +74,35 @@ article:nth-child(4) .cover { background: #d8e8e1; }
 }
 .project h3 { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: clamp(1.25rem, 1.7vw, 1.6rem); margin: 1.3rem 0 .4rem; }
 .project svg { width: 1.05em; height: 1.05em; }
-.project:hover svg { transform: translate(3px,-3px); }
-.project:hover img { transform: scale(1.04); }
 .projects-grid p { font-size: 1rem; max-width: 50ch; }
+
+@keyframes slide-print {
+  from { translate: 0 24%; scale: .94; }
+}
+@keyframes tilt-preview {
+  from { rotate: 5deg; scale: .94; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .preview.in-view {
+    animation-name: rise, tilt-preview;
+    transform-origin: bottom center;
+  }
+  .in-view .cover img {
+    animation: slide-print var(--scroll-time) var(--ease-out) calc(var(--delay, 0s) + var(--step)) backwards;
+  }
+  @media (min-width: 761px) {
+    .projects-grid article:nth-child(even) { --delay: calc(2 * var(--step)); }
+  }
+  @media (min-width: 921px) {
+    .preview { --delay: calc(2 * var(--step)); --scroll-rise: 48px; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .preview:hover { transform: rotate(-1deg) translateY(-6px); }
+    .cover img { transition: transform .45s var(--ease-out); }
+    .project:hover svg { transform: translate(3px,-3px); }
+    .project:hover img { transform: scale(1.04); }
+  }
+}
 
 @media (max-width: 1100px) {
   .feature { grid-template-columns: 53% 47%; }

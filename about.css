@@ -74,6 +74,28 @@
 .history h3 { font-size: 1.08rem; letter-spacing: -.02em; font-weight: 660; }
 .history span { font-size: .91rem; color: var(--green); font-weight: 540; }
 .history p { width: 100%; font-size: .96rem; }
+@keyframes trace-line {
+  from { scale: 1 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .signature.in-view { animation-name: rise, write; }
+  .history li { --scroll-rise: 16px; }
+  .history li.in-view::before { animation: sparkle var(--scroll-time) var(--ease-out); }
+  .history li.in-view::after {
+    transform-origin: top;
+    animation: trace-line var(--scroll-time) var(--ease-out);
+  }
+  .history summary::after { transition: background-color .2s, color .2s; }
+  @supports (interpolate-size: allow-keywords) {
+    .history details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: clip;
+      transition: height .28s var(--ease-out), content-visibility .28s allow-discrete;
+    }
+    .history details[open]::details-content { height: auto; }
+  }
+}
 @media (max-width: 860px) {
   .signature { margin-top: 1rem; }
   #resume .btn { margin-top: 1.4rem; }

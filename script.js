@@ -40,7 +40,7 @@ matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false)
 // Only the portfolio has section links within the current document.
 const sections = [...document.querySelectorAll('main > section[id]')];
 const links = [...nav.querySelectorAll('a[href^="#"]')];
-if (links.length) {
+if (links.length && 'IntersectionObserver' in window) {
   // Watch the upper third of the viewport without measuring every section on scroll.
   let observer;
   function watchSections() {
@@ -67,4 +67,30 @@ if (links.length) {
   }
   window.addEventListener('resize', watchSections);
   watchSections();
+}
+
+// Prepare offscreen items only. Replaying requires scrolling fully past them.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const entrances = new IntersectionObserver(entries => {
+    for (const { target, boundingClientRect, isIntersecting, intersectionRatio } of entries) {
+      const classes = target.classList;
+      if (!isIntersecting && boundingClientRect.top >= window.innerHeight) {
+        classes.remove('in-view');
+        classes.add('reveal-pending');
+      } else if (intersectionRatio >= .16 || boundingClientRect.top < 0) {
+        // A fast scroll or a keyboard jump can skip the trigger altogether.
+        if (classes.contains('reveal-pending')) {
+          classes.remove('reveal-pending');
+          if (isIntersecting && !target.matches(':focus-within')) classes.add('in-view');
+        }
+      }
+    }
+  }, { threshold: [0, .16] });
+  const targets = document.querySelectorAll(`
+    section .eyebrow, .feature-copy > :not(.eyebrow), .preview, #work-title, .projects-grid article,
+    .split > :first-child > :not(.eyebrow), .about-copy p, .history summary, .history li,
+    #contact-form label, #contact-form button, footer small, footer .text-link,
+    .example > *, .story-body > *
+  `);
+  for (const target of targets) entrances.observe(target);
 }

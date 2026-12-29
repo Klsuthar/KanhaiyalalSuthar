@@ -69,6 +69,16 @@ label { display: block; font-weight: 550; font-size: .94rem; }
 .story-body p { font-size: clamp(1.05rem, 1.38vw, 1.23rem); line-height: 1.7; }
 .story-body h2:not(:first-child) { margin-top: 1.3em; }
 .story-body .actions { margin-top: 2rem; gap: 1.5rem; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .story-head h1 { --delay: var(--step); }
+  .byline { --delay: calc(2 * var(--step)); }
+  .lead { --delay: calc(3 * var(--step)); }
+  @media (min-width: 801px) {
+    .example figure { --delay: var(--step); }
+  }
+  .school-name { transition: background-color .24s ease; }
+  .colours input { transition: box-shadow .18s ease; }
+}
 @media (max-width: 800px) {
   .example { grid-template-columns: 100%; gap: 2rem; padding: 2rem 6%; }
   .byline { display: block; margin: 1.5rem 0; }

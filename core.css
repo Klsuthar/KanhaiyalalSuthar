@@ -123,7 +123,7 @@ p a { color: var(--green); }
 .outline { color: var(--ink); border-color: #a5b4a9; background: transparent; }
 .light { background: var(--paper); color: var(--dark); }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.btn:hover { background: var(--dark); color: #fff; transform: translateY(-2px); }
+.btn:hover { background: var(--dark); color: #fff; }
 .light:hover { background: #ffda7a; color: var(--ink); }
 .btn:disabled { opacity: .7; cursor: progress; }
 
@@ -241,8 +241,71 @@ footer small, footer .text-link { font-size: .88rem; }
   footer small, footer .text-link { font-size: .76rem; }
   footer .text-link { flex: none; gap: 5px; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@keyframes rise {
+  from { opacity: 0; translate: 0 var(--rise); }
+}
+@keyframes underline {
+  from { scale: 0 1; }
+}
+@keyframes drop-in {
+  from { opacity: 0; translate: 0 -8px; }
+}
+@keyframes turn-star {
+  from { rotate: -110deg; scale: .3; }
+  70% { scale: 1.12; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(.2, .75, .25, 1);
+    --enter: .56s;
+    --step: 75ms;
+    --rise: 18px;
+    --scroll-time: .75s;
+    --scroll-rise: 34px;
+  }
   html { scroll-behavior: smooth; }
-  .btn, .menu span, .social a, .project svg, .preview { transition: transform .24s ease, background .24s ease, color .24s ease; }
-  .cover img { transition: transform .45s ease; }
+  .intro > :not(.greeting), .story-head > * {
+    animation: rise var(--enter) var(--ease-out) var(--delay, 0s) backwards;
+  }
+  /* Keep the observed position stable until the entrance starts. */
+  .reveal-pending, .in-view { --rise: var(--scroll-rise); }
+  .reveal-pending:not(:focus-within) { opacity: 0; translate: 0 var(--rise); }
+  .in-view {
+    animation: rise var(--scroll-time) var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .in-view:focus-within { animation-delay: 0s; animation-duration: 0s; }
+  .eyebrow.in-view svg { animation: turn-star var(--scroll-time) var(--ease-out); }
+  .eyebrow, footer small, footer .text-link { --scroll-rise: 14px; }
+  footer .text-link { --delay: var(--step); }
+  .nav-bar a[aria-current]::after {
+    transform-origin: left;
+    animation: underline .32s var(--ease-out);
+  }
+  .menu span { transition: transform .22s var(--ease-out); }
+  .btn, .social a, .project svg, .preview {
+    transition: transform .24s ease, background-color .24s ease, color .24s ease;
+  }
+  .btn:active, .social a:active { transform: scale(.96); }
+  @media (max-width: 860px) {
+    :root {
+      --enter: .38s;
+      --step: 45ms;
+      --rise: 10px;
+      --scroll-time: .56s;
+      --scroll-rise: 22px;
+    }
+    .nav-bar nav.open { animation: drop-in .2s var(--ease-out); }
+  }
+  @media (min-width: 861px) {
+    .about-copy p, #contact-form label:nth-child(2) { --delay: var(--step); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:active, :disabled) { transform: translateY(-2px); }
+    .btn svg, .text-link svg, .monogram svg { transition: transform .3s var(--ease-out); }
+    .monogram:hover svg { transform: rotate(90deg); }
+    .text-link:hover svg, .btn:hover .down { transform: translateX(4px); }
+    .nav-cta:hover svg, .light:hover svg { transform: translate(2px, -2px); }
+    .social a:hover { transform: translateY(-3px); }
+  }
 }
